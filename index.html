@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GeoKastForest – JD CONSULTOR | Regencia forestal, SIG y gestión ambiental en Nicaragua</title>
-<meta name="description" content="GeoKastForest de JD CONSULTOR: regencia forestal (PGMF, POA, planes especiales), cartografía SIG para MARENA, topografía y gestión ambiental en Nicaragua. Regente forestal RFT-0434.">
+<meta name="description" content="GeoKastForest de JD CONSULTOR: regencia forestal (PGMF, POA, planes especiales), elaboración de mapas y cartografía SIG para MARENA, topografía y gestión ambiental en Nicaragua. Regente forestal RFT-0434.">
 <link rel="canonical" href="https://geokastforest.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://geokastforest.com/">
 <meta property="og:title" content="GeoKastForest – JD CONSULTOR">
-<meta property="og:description" content="GeoKastForest de JD CONSULTOR: regencia forestal (PGMF, POA, planes especiales), cartografía SIG para MARENA, topografía y gestión ambiental en Nicaragua. Regente forestal RFT-0434.">
+<meta property="og:description" content="GeoKastForest de JD CONSULTOR: regencia forestal (PGMF, POA, planes especiales), elaboración de mapas y cartografía SIG para MARENA, topografía y gestión ambiental en Nicaragua. Regente forestal RFT-0434.">
 <meta property="og:locale" content="es_NI">
 <meta name="theme-color" content="#0E261A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%2312301F%27/%3E%3Cg%20transform%3D%27translate%2810%2010%29%20scale%280.8%29%27%3E%3Cpath%20d%3D%27M74.76%2022.50%20A37%2037%200%201%200%2087%2050%20H58%27%20fill%3D%27none%27%20stroke%3D%27%23FFFFFF%27%20stroke-width%3D%2714%27%20stroke-linejoin%3D%27miter%27/%3E%3Cpath%20d%3D%27M50%2023%20L61.5%2039.5%20H38.5%20Z%27%20fill%3D%27%239CC4A4%27/%3E%3C/g%3E%3C/svg%3E">
@@ -21,6 +21,39 @@ body{margin:0;background:#F4F2EC}
 a{color:#12301F}a:hover{opacity:.9}
 h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif}
 html{scroll-behavior:smooth}
+.gk-player{position:relative;background:#0E261A;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px rgba(14,38,26,.25)}
+.gk-player svg{display:block;width:100%;height:auto}
+.gk-l{transition:opacity .9s ease}
+.gk-player.gk-js .gk-l{opacity:0}
+.gk-player.gk-js .gk-l.gk-on{opacity:1}
+.gk-pt{transition:opacity .4s ease, transform .4s ease;transform-box:fill-box;transform-origin:center}
+.gk-player.gk-js .gk-pts:not(.gk-on) .gk-pt{opacity:0;transform:scale(.2)}
+.gk-player.gk-js .gk-poly path{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.4s ease, fill-opacity 1s ease 1.6s;fill-opacity:0}
+.gk-player.gk-js .gk-poly.gk-on path{stroke-dashoffset:0;fill-opacity:1}
+.gk-player.gk-js .gk-river path{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s ease}
+.gk-player.gk-js .gk-river.gk-on path{stroke-dashoffset:0}
+.gk-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;background:#12301F;color:#F4F2EC}
+.gk-ctrl button{font:inherit;cursor:pointer}
+.gk-play{width:44px;height:44px;border-radius:50%;border:0;background:#C8902E;color:#0E261A;display:flex;align-items:center;justify-content:center}
+.gk-step{border:1px solid #2F6B3A;background:transparent;color:#D3E0D8;padding:9px 14px;border-radius:999px;font-size:14px}
+.gk-step.gk-cur{background:#2F6B3A;color:#FFFFFF}
+.gk-bar{position:absolute;left:0;bottom:0;height:4px;background:#C8902E;width:0}
+.gk-cap{padding:18px 22px;background:#12301F;border-top:1px solid #1F4430;color:#D3E0D8;font-size:16px;min-height:56px}
+.gk-cap b{color:#FFFFFF}
+.gk-cmp{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:1600/714;background:#DCE5DE;user-select:none;touch-action:pan-y}
+.gk-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.gk-cmp .gk-top{clip-path:inset(0 50% 0 0)}
+.gk-cmp .gk-line{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#FFFFFF;box-shadow:0 0 8px rgba(0,0,0,.4);pointer-events:none}
+.gk-cmp .gk-knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#C8902E;color:#0E261A;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none}
+.gk-cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.gk-tag{position:absolute;top:12px;padding:6px 10px;border-radius:6px;background:rgba(14,38,26,.85);color:#FFFFFF;font-size:13px;font-weight:600;pointer-events:none}
+.gk-zoom{cursor:zoom-in}
+.gk-lb{position:fixed;inset:0;background:rgba(8,20,14,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;flex-direction:column;gap:12px}
+.gk-lb.gk-open{display:flex}
+.gk-lb img{max-width:100%;max-height:82vh;border-radius:8px;background:#FFFFFF}
+.gk-lb p{margin:0;color:#F4F2EC;font-size:15px;text-align:center}
+.gk-lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#F4F2EC;color:#0E261A;font-size:24px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.gk-l,.gk-pt,.gk-poly path,.gk-river path{transition:none!important}}
 </style>
 </head>
 <body>
@@ -39,6 +72,7 @@ html{scroll-behavior:smooth}
 <a href="#servicios" style="color: #E4EBE6; text-decoration: none; padding: 12px 12px; font-size: 15px">Servicios</a>
 <a href="#equipo" style="color: #E4EBE6; text-decoration: none; padding: 12px 12px; font-size: 15px">Equipo</a>
 <a href="#proceso" style="color: #E4EBE6; text-decoration: none; padding: 12px 12px; font-size: 15px">Cómo trabajo</a>
+<a href="#recorrido" style="color: #E4EBE6; text-decoration: none; padding: 12px 12px; font-size: 15px">Recorrido</a>
 <a href="#trabajos" style="color: #E4EBE6; text-decoration: none; padding: 12px 12px; font-size: 15px">Trabajos</a>
 <a href="#cobertura" style="color: #E4EBE6; text-decoration: none; padding: 12px 12px; font-size: 15px">Cobertura</a>
 <a href="#contacto" style="background: #C8902E; color: #0E261A; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; font-size: 15px">Solicitar cotización</a>
@@ -51,7 +85,7 @@ html{scroll-behavior:smooth}
 <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 24px 104px; display: flex; flex-direction: column; gap: 24px">
 <span style="font-size: 14px; letter-spacing: 2px; color: #C8902E; font-weight: 600">REGENCIA FORESTAL · SIG · GESTIÓN AMBIENTAL · NICARAGUA E INTERNACIONAL</span>
 <h1 style="margin: 0; font-size: clamp(36px, 5.2vw, 64px); line-height: 1.08; font-weight: 700; max-width: 860px">Planes forestales y ambientales listos para MARENA, con cartografía que se aprueba a la primera.</h1>
-<p style="margin: 0; font-size: 19px; color: #D3E0D8; max-width: 720px">Somos GeoKastForest de JD CONSULTOR, un consultor independiente con más de 15 años de experiencia en el sector forestal y más de 12 años en gestión medioambiental. Acompañamos su trámite con calidad garantizada.</p>
+<p style="margin: 0; font-size: 19px; color: #D3E0D8; max-width: 720px">Somos GeoKastForest de JD CONSULTOR, un consultor independiente con más de 15 años de experiencia en el sector forestal y experiencia comprobable de más de cinco años en gestión ambiental. Acompañamos su trámite con calidad garantizada.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
 <a href="#contacto" style="background: #C8902E; color: #0E261A; text-decoration: none; padding: 15px 26px; border-radius: 8px; font-weight: 600; font-size: 16px">Solicitar cotización</a>
 <a href="#servicios" style="border: 1.5px solid #9CC4A4; color: #F4F2EC; text-decoration: none; padding: 14px 24px; border-radius: 8px; font-weight: 500; font-size: 16px">Ver servicios</a>
@@ -62,7 +96,7 @@ html{scroll-behavior:smooth}
 <section aria-label="Credenciales" style="background: #F4F2EC">
 <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; transform: translateY(-48px)">
 <div style="background: #FFFFFF; border-radius: 12px; padding: 28px; box-shadow: 0 8px 24px rgba(20,40,31,0.10); display: flex; flex-direction: column; gap: 6px"><span style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #12301F; line-height: 1">15+</span><span style="font-size: 15px; color: #45524C">años en el sector forestal</span></div>
-<div style="background: #FFFFFF; border-radius: 12px; padding: 28px; box-shadow: 0 8px 24px rgba(20,40,31,0.10); display: flex; flex-direction: column; gap: 6px"><span style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #12301F; line-height: 1">12+</span><span style="font-size: 15px; color: #45524C">años en gestión medioambiental</span></div>
+<div style="background: #FFFFFF; border-radius: 12px; padding: 28px; box-shadow: 0 8px 24px rgba(20,40,31,0.10); display: flex; flex-direction: column; gap: 6px"><span style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #12301F; line-height: 1">5+</span><span style="font-size: 15px; color: #45524C">años de experiencia comprobable en gestión ambiental</span></div>
 <div style="background: #FFFFFF; border-radius: 12px; padding: 28px; box-shadow: 0 8px 24px rgba(20,40,31,0.10); display: flex; flex-direction: column; gap: 6px"><span style="font-family: Sora, sans-serif; font-size: 32px; font-weight: 700; color: #12301F; line-height: 1.1">RFT-0434</span><span style="font-size: 15px; color: #45524C">Regente forestal acreditado</span></div>
 <div style="background: #FFFFFF; border-radius: 12px; padding: 28px; box-shadow: 0 8px 24px rgba(20,40,31,0.10); display: flex; flex-direction: column; gap: 6px"><span style="font-family: Sora, sans-serif; font-size: 32px; font-weight: 700; color: #12301F; line-height: 1.1">Topografía</span><span style="font-size: 15px; color: #45524C">Técnico General en Topografía</span></div>
 </div>
@@ -73,8 +107,8 @@ html{scroll-behavior:smooth}
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
 <span style="font-size: 14px; letter-spacing: 2px; color: #8A5A10; font-weight: 600">SERVICIOS</span>
-<h2 style="margin: 0; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.15; color: #12301F">Cuatro líneas de servicio, un solo responsable técnico</h2>
-<p style="margin: 0; font-size: 17px; color: #45524C">Elaboramos los estudios, los mapas y los documentos, y damos seguimiento ante MARENA, INAFOR, MEM, INETER y alcaldías hasta la aprobación.</p>
+<h2 style="margin: 0; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.15; color: #12301F">Cinco líneas de servicio, un solo responsable técnico</h2>
+<p style="margin: 0; font-size: 17px; color: #45524C">Elaboramos los estudios, los mapas y los documentos, y damos seguimiento ante MARENA, MEM, INETER y alcaldías hasta la aprobación.</p>
 </div>
 <a href="#contacto" style="background: #12301F; color: #F4F2EC; text-decoration: none; padding: 14px 22px; border-radius: 8px; font-weight: 600; font-size: 15px">Solicitar propuesta técnica</a>
 </div>
@@ -85,7 +119,7 @@ html{scroll-behavior:smooth}
 <span style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 600; color: #8A5A10; letter-spacing: 0.08em">01</span>
 </div>
 <h3 style="margin: 0; font-size: 23px; line-height: 1.25; color: #12301F">Regencia y manejo forestal</h3>
-<p style="margin: 0; font-size: 16px; color: #45524C">Formulación y regencia de planes de manejo hasta su cierre ante MARENA e INAFOR.</p>
+<p style="margin: 0; font-size: 16px; color: #45524C">Formulación y regencia de planes de manejo hasta su cierre ante MARENA.</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #1A2420"><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Planes Generales de Manejo Forestal (PGMF) y Planes Operativos Anuales (POA)</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Planes de cosecha de plantaciones y planes de saneamiento forestal</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Inventarios forestales, cuadros dasométricos y cálculo de reposición</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Supervisión regencial, control de trazabilidad y finiquito</span></li></ul>
 <p style="margin: 4px 0 0; padding-top: 14px; border-top: 1px solid #E6EBE7; font-size: 14px; color: #45524C"><b style="color: #12301F">Dirigido a:</b> propietarios de fincas forestales, cooperativas y plantaciones.</p>
 </article><article style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
@@ -111,10 +145,23 @@ html{scroll-behavior:smooth}
 <svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 10 L15 6 L25 10 L35 6 V30 L25 34 L15 30 L5 34 Z M15 6 V30 M25 10 V34" fill="none" stroke="#12301F" stroke-width="2.2" stroke-linejoin="round"/></svg>
 <span style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 600; color: #8A5A10; letter-spacing: 0.08em">04</span>
 </div>
-<h3 style="margin: 0; font-size: 23px; line-height: 1.25; color: #12301F">SIG, cartografía y topografía</h3>
+<h3 style="margin: 0; font-size: 23px; line-height: 1.25; color: #12301F">Topografía, SIG y teledetección</h3>
 <p style="margin: 0; font-size: 16px; color: #45524C">Información geoespacial confiable que respalda cada trámite y cada decisión.</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #1A2420"><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Juego completo de mapas oficiales MARENA</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Levantamientos topográficos, planos de lotificación y catastrales</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Análisis de cuencas, pendientes y red hídrica</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Monitoreo con imágenes satelitales y teledetección</span></li></ul>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #1A2420"><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Levantamientos topográficos con estación total y GNSS</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Planos de lotificación, catastrales y derroteros</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Curvas de nivel, modelos digitales de elevación y análisis de cuencas</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Monitoreo de cobertura con imágenes satelitales y teledetección</span></li></ul>
 <p style="margin: 4px 0 0; padding-top: 14px; border-top: 1px solid #E6EBE7; font-size: 14px; color: #45524C"><b style="color: #12301F">Dirigido a:</b> consultores, empresas, municipalidades y propietarios.</p>
+</article>
+<article style="grid-column: 1 / -1; background: #12301F; color: #F4F2EC; border-radius: 14px; padding: 36px; display: flex; flex-wrap: wrap; gap: 28px 48px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="6" width="30" height="28" rx="2" fill="none" stroke="#9CC4A4" stroke-width="2.2"/><path d="M9 26 C14 18 18 24 22 16 S30 12 31 10" fill="none" stroke="#C8902E" stroke-width="2.2" stroke-linecap="round"/><path d="M24 34 V27 H35" fill="none" stroke="#9CC4A4" stroke-width="2.2"/></svg>
+<span style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 600; color: #C8902E; letter-spacing: 0.08em">05</span>
+</div>
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; color: #FFFFFF">Elaboración de mapas</h3>
+<p style="margin: 0; font-size: 16.5px; color: #D3E0D8">Mapas temáticos y oficiales listos para presentar, con cajetín, leyenda, escala y fuentes institucionales. También elaboramos mapas para otros regentes, consultores y empresas.</p>
+<p style="margin: 0; font-size: 14px; color: #B8C7BD"><b style="color: #FFFFFF">Dirigido a:</b> regentes forestales, consultores ambientales, empresas, alcaldías y propietarios.</p>
+<a href="https://wa.me/50583569408?text=Hola%2C%20quisiera%20cotizar%20la%20elaboraci%C3%B3n%20de%20mapas" style="align-self: flex-start; background: #C8902E; color: #0E261A; text-decoration: none; padding: 13px 22px; border-radius: 8px; font-weight: 600; font-size: 15px">Cotizar mapas por WhatsApp</a>
+</div>
+<ul style="flex: 1 1 420px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; color: #F4F2EC; align-self: center"><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Juego completo de mapas oficiales MARENA: ubicación, pendientes, red hídrica, cuencas y áreas protegidas</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Mapas de planes de manejo: mapa general, rodales, infraestructura, protección y reforestación</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Macro y microlocalización para Programas de Gestión Ambiental, permisos y estudios</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Mapas de franja fronteriza, hoja cartográfica INETER, uso de suelo y cobertura</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Mapas sobre imagen satelital reciente con cálculo de áreas</span></li><li style="display: flex; gap: 10px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: #C8902E"></span><span>Entrega en PDF listo para imprimir, KMZ para Google Earth y shapefile</span></li></ul>
 </article>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 22px 24px; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 14px">
@@ -165,6 +212,54 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
+
+<section id="recorrido" style="background: #F4F2EC">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<span style="font-size: 14px; letter-spacing: 2px; color: #8A5A10; font-weight: 600">RECORRIDO INTERACTIVO</span>
+<h2 style="margin: 0; font-size: clamp(28px, 4.2vw, 40px); line-height: 1.15; color: #12301F">Del campo al mapa aprobado</h2>
+<p style="margin: 0; font-size: 17px; color: #45524C">Presione reproducir para ver, paso a paso, cómo convertimos un levantamiento de campo en un mapa oficial.</p>
+</div>
+<div class="gk-player" id="gkPlayer">
+<svg viewBox="0 0 960 540" role="img" aria-label="Animación: del levantamiento en campo al mapa final">
+<defs><clipPath id="gkClip"><path d="M430 190 L610 150 L760 230 L740 370 L590 430 L440 390 L380 290 Z"/></clipPath></defs>
+<rect width="960" height="540" fill="#EEF2EA"/>
+<g class="gk-l gk-on gk-base"><ellipse cx="590" cy="300" rx="430" ry="266" transform="rotate(-14 590 300)" fill="none" stroke="#9CB8A2" stroke-width="1.4"/><ellipse cx="590" cy="300" rx="350" ry="217" transform="rotate(-14 590 300)" fill="none" stroke="#9CB8A2" stroke-width="1.4"/><ellipse cx="590" cy="300" rx="270" ry="167" transform="rotate(-14 590 300)" fill="none" stroke="#9CB8A2" stroke-width="1.4"/><ellipse cx="590" cy="300" rx="190" ry="117" transform="rotate(-14 590 300)" fill="none" stroke="#9CB8A2" stroke-width="1.4"/><ellipse cx="590" cy="300" rx="115" ry="71" transform="rotate(-14 590 300)" fill="none" stroke="#9CB8A2" stroke-width="1.4"/><ellipse cx="590" cy="300" rx="50" ry="31" transform="rotate(-14 590 300)" fill="none" stroke="#9CB8A2" stroke-width="1.4"/><ellipse cx="170" cy="420" rx="150" ry="105" fill="none" stroke="#9CB8A2" stroke-width="1.4"/><ellipse cx="170" cy="420" rx="95" ry="66" fill="none" stroke="#9CB8A2" stroke-width="1.4"/><ellipse cx="170" cy="420" rx="45" ry="31" fill="none" stroke="#9CB8A2" stroke-width="1.4"/></g>
+<g class="gk-l gk-on gk-river"><path d="M20 110 C190 150 250 250 360 300 S600 480 940 500" fill="none" stroke="#3A7FB8" stroke-width="5" stroke-linecap="round"/></g>
+<g class="gk-l gk-on gk-slope" clip-path="url(#gkClip)"><rect x="350" y="120" width="440" height="110" fill="#CFE3B5"/><rect x="350" y="230" width="440" height="100" fill="#F0D58C"/><rect x="350" y="330" width="440" height="120" fill="#E9A86A"/></g>
+<g class="gk-l gk-on gk-poly"><path d="M430 190 L610 150 L760 230 L740 370 L590 430 L440 390 L380 290 Z" fill="rgba(47,107,58,0.16)" stroke="#12301F" stroke-width="4" stroke-linejoin="round"/></g>
+<g class="gk-l gk-on gk-pts"><g class="gk-pt" style="transition-delay:0.00s"><circle cx="430" cy="190" r="11" fill="#C8902E" fill-opacity="0.3"/><circle cx="430" cy="190" r="5.5" fill="#C8902E" stroke="#0E261A" stroke-width="1.5"/></g><g class="gk-pt" style="transition-delay:0.35s"><circle cx="610" cy="150" r="11" fill="#C8902E" fill-opacity="0.3"/><circle cx="610" cy="150" r="5.5" fill="#C8902E" stroke="#0E261A" stroke-width="1.5"/></g><g class="gk-pt" style="transition-delay:0.70s"><circle cx="760" cy="230" r="11" fill="#C8902E" fill-opacity="0.3"/><circle cx="760" cy="230" r="5.5" fill="#C8902E" stroke="#0E261A" stroke-width="1.5"/></g><g class="gk-pt" style="transition-delay:1.05s"><circle cx="740" cy="370" r="11" fill="#C8902E" fill-opacity="0.3"/><circle cx="740" cy="370" r="5.5" fill="#C8902E" stroke="#0E261A" stroke-width="1.5"/></g><g class="gk-pt" style="transition-delay:1.40s"><circle cx="590" cy="430" r="11" fill="#C8902E" fill-opacity="0.3"/><circle cx="590" cy="430" r="5.5" fill="#C8902E" stroke="#0E261A" stroke-width="1.5"/></g><g class="gk-pt" style="transition-delay:1.75s"><circle cx="440" cy="390" r="11" fill="#C8902E" fill-opacity="0.3"/><circle cx="440" cy="390" r="5.5" fill="#C8902E" stroke="#0E261A" stroke-width="1.5"/></g><g class="gk-pt" style="transition-delay:2.10s"><circle cx="380" cy="290" r="11" fill="#C8902E" fill-opacity="0.3"/><circle cx="380" cy="290" r="5.5" fill="#C8902E" stroke="#0E261A" stroke-width="1.5"/></g></g>
+<g class="gk-l gk-field"><g transform="translate(372 196)"><path d="M8 94 V20" stroke="#12301F" stroke-width="4" stroke-linecap="round"/><ellipse cx="8" cy="14" rx="15" ry="7" fill="#FFFFFF" stroke="#12301F" stroke-width="3"/><path d="M-8 94 L8 70 L24 94" fill="none" stroke="#12301F" stroke-width="3"/></g>
+<g transform="translate(40 40)"><rect width="250" height="46" rx="8" fill="#12301F"/><text x="16" y="29" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="17" font-weight="600">GNSS · registrando vértices</text></g></g>
+<g class="gk-l gk-anal"><g transform="translate(40 40)"><rect width="230" height="104" rx="8" fill="#FFFFFF" stroke="#DCE3DE"/><text x="16" y="28" fill="#12301F" font-family="Inter, sans-serif" font-size="15" font-weight="700">Pendientes</text>
+<rect x="16" y="40" width="18" height="12" fill="#CFE3B5"/><text x="42" y="51" font-family="Inter, sans-serif" font-size="13" fill="#45524C">Suave</text>
+<rect x="16" y="60" width="18" height="12" fill="#F0D58C"/><text x="42" y="71" font-family="Inter, sans-serif" font-size="13" fill="#45524C">Moderada</text>
+<rect x="16" y="80" width="18" height="12" fill="#E9A86A"/><text x="42" y="91" font-family="Inter, sans-serif" font-size="13" fill="#45524C">Fuerte</text></g></g>
+<g class="gk-l gk-final"><rect x="14" y="14" width="932" height="512" fill="none" stroke="#12301F" stroke-width="6"/>
+<g transform="translate(880 64)"><path d="M0 -30 L12 12 L0 4 L-12 12 Z" fill="#12301F"/><text x="0" y="34" text-anchor="middle" font-family="Sora, sans-serif" font-size="16" font-weight="700" fill="#12301F">N</text></g>
+<g transform="translate(40 474)"><rect width="60" height="10" fill="#12301F"/><rect x="60" width="60" height="10" fill="#FFFFFF" stroke="#12301F" stroke-width="2"/><rect x="120" width="60" height="10" fill="#12301F"/><g font-family="Inter, sans-serif" font-size="13" fill="#12301F"><text x="0" y="30">0</text><text x="120" y="30" text-anchor="middle">250</text><text x="180" y="30" text-anchor="end">500 m</text></g></g>
+<g transform="translate(640 410)"><rect width="290" height="100" fill="#FFFFFF" stroke="#12301F" stroke-width="2.5"/><path d="M0 34 H290 M150 34 V100" stroke="#12301F" stroke-width="1.5"/><text x="14" y="23" font-family="Sora, sans-serif" font-size="15" font-weight="700" fill="#12301F">MAPA DE PENDIENTES</text>
+<text x="14" y="58" font-family="Inter, sans-serif" font-size="12" fill="#45524C">Datum WGS 84</text><text x="14" y="78" font-family="Inter, sans-serif" font-size="12" fill="#45524C">UTM Zona 16 N</text><text x="164" y="58" font-family="Inter, sans-serif" font-size="12" fill="#45524C">Fuente: INETER</text><text x="164" y="78" font-family="Inter, sans-serif" font-size="12" fill="#45524C">Escala 1:10,000</text></g>
+<g transform="translate(560 40) rotate(-6)"><rect width="190" height="50" rx="8" fill="none" stroke="#2F6B3A" stroke-width="3"/><text x="95" y="32" text-anchor="middle" font-family="Sora, sans-serif" font-size="17" font-weight="700" fill="#2F6B3A">LISTO PARA MARENA</text></g></g>
+</svg>
+<div class="gk-cap" id="gkCap"><b>Mapa listo para presentar.</b> Cajetín, leyenda, escala y norte: el mapa sale listo para la institución.</div>
+<div class="gk-ctrl"><button type="button" class="gk-play" id="gkPlay" aria-label="Reproducir"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 L16 9 L4 16 Z" fill="currentColor"/></svg></button><button type="button" class="gk-step" data-step="0">1. Campo</button><button type="button" class="gk-step" data-step="1">2. Polígono</button><button type="button" class="gk-step" data-step="2">3. Análisis</button><button type="button" class="gk-step gk-cur" data-step="3">4. Mapa final</button></div>
+<div class="gk-bar" id="gkBar"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px; max-width: 760px">
+<h3 style="margin: 0; font-size: 26px; color: #12301F">Imagen satelital y hoja topográfica</h3>
+<p style="margin: 0; font-size: 16px; color: #45524C">Deslice para comparar la ubicación de un banco de materiales sobre imagen satelital y sobre la hoja topográfica INETER.</p>
+</div>
+<div class="gk-cmp" id="gkCmp">
+<img src="img/banco-topografico.jpg" alt="Microlocalización sobre hoja topográfica INETER" loading="lazy">
+<img class="gk-top" id="gkCmpTop" src="img/banco-satelital.jpg" alt="Ubicación sobre imagen satelital" loading="lazy">
+<span class="gk-tag" style="left: 12px">Imagen satelital</span><span class="gk-tag" style="right: 12px">Hoja topográfica</span>
+<div class="gk-line" id="gkCmpLine"></div><div class="gk-knob" id="gkCmpKnob" aria-hidden="true">⇆</div>
+<input type="range" min="0" max="100" value="50" id="gkCmpRange" aria-label="Comparar imagen satelital y hoja topográfica">
+</div>
+</div>
+</section>
+
 <section id="trabajos" style="background: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
@@ -207,7 +302,7 @@ html{scroll-behavior:smooth}
 <span style="align-self: flex-start; background: #EEF2EE; color: #12301F; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; padding: 6px 10px; border-radius: 6px">SIG Y TOPOGRAFÍA</span>
 <h3 style="margin: 0; font-size: 20px; line-height: 1.25; color: #12301F">Cartografía, planos y teledetección</h3>
 <span style="font-size: 14px; color: #8A5A10; font-weight: 500">Estelí · Jinotega · León</span>
-<p style="margin: 0; font-size: 15px; color: #45524C">Planos de lotificación, estudio de prefactibilidad vial, detección de gorgojo descortezador con imágenes satelitales para INAFOR y cartografía hidrológica.</p>
+<p style="margin: 0; font-size: 15px; color: #45524C">Planos de lotificación, estudio de prefactibilidad vial, detección de gorgojo descortezador con imágenes satelitales y cartografía hidrológica.</p>
 </article>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px">
@@ -289,5 +384,39 @@ html{scroll-behavior:smooth}
 </footer>
 
 </div>
+<script>
+(function(){
+var p=document.getElementById('gkPlayer');if(!p)return;
+var steps=[{t:'Levantamiento en campo',d:'Recorremos el predio y registramos cada vértice con GNSS y estación total.'},{t:'Procesamiento SIG',d:'Los puntos se convierten en el polígono del área, con su superficie calculada.'},{t:'Análisis del terreno',d:'Clasificamos pendientes, red hídrica y cuencas con fuentes oficiales.'},{t:'Mapa listo para presentar',d:'Cajetín, leyenda, escala y norte: el mapa sale listo para la institución.'}];
+var L=function(c){return p.querySelector('.gk-'+c)};
+var map=[['base','pts','field'],['base','pts','poly'],['base','pts','poly','slope','river','anal'],['base','poly','slope','river','final']];
+var all=['base','pts','field','poly','slope','river','anal','final'];
+var cap=document.getElementById('gkCap'),bar=document.getElementById('gkBar'),btn=document.getElementById('gkPlay');
+var btns=p.querySelectorAll('.gk-step');var cur=0,timer=null,playing=false,DUR=4200,t0=0,raf=null;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){cur=i;all.forEach(function(c){var e=L(c);if(e)e.classList.toggle('gk-on',map[i].indexOf(c)>-1)});
+cap.innerHTML='<b>'+steps[i].t+'.</b> '+steps[i].d;btns.forEach(function(b,k){b.classList.toggle('gk-cur',k===i)})}
+function icon(){btn.innerHTML=playing?'<svg width="18" height="18" viewBox="0 0 18 18"><rect x="3" y="2" width="4" height="14" fill="currentColor"/><rect x="11" y="2" width="4" height="14" fill="currentColor"/></svg>':'<svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 2 L16 9 L4 16 Z" fill="currentColor"/></svg>';btn.setAttribute('aria-label',playing?'Pausar':'Reproducir')}
+function tick(){var f=Math.min(1,(performance.now()-t0)/DUR);bar.style.width=(((cur+f)/steps.length)*100)+'%';
+if(f>=1){if(cur<steps.length-1){show(cur+1);t0=performance.now()}else{playing=false;icon();return}}raf=requestAnimationFrame(tick)}
+function play(){if(cur===steps.length-1&&!playing){reset()}playing=true;icon();t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+function pause(){playing=false;icon();cancelAnimationFrame(raf)}
+function reset(){all.forEach(function(c){var e=L(c);if(e)e.classList.remove('gk-on')});void p.offsetWidth;show(0)}
+p.classList.add('gk-js');reset();
+btn.addEventListener('click',function(){playing?pause():play()});
+btns.forEach(function(b,k){b.addEventListener('click',function(){pause();show(k);bar.style.width=((k+1)/steps.length*100)+'%'})});
+if('IntersectionObserver' in window&&!reduce){var seen=false;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;play()}})},{threshold:.45}).observe(p)}
+})();
+(function(){var r=document.getElementById('gkCmpRange');if(!r)return;var top=document.getElementById('gkCmpTop'),ln=document.getElementById('gkCmpLine'),kn=document.getElementById('gkCmpKnob');
+function u(){var v=r.value;top.style.clipPath='inset(0 '+(100-v)+'% 0 0)';ln.style.left=v+'%';kn.style.left=v+'%'}r.addEventListener('input',u);u()})();
+(function(){var figs=document.querySelectorAll('#trabajos figure img');if(!figs.length)return;
+var lb=document.createElement('div');lb.className='gk-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+lb.innerHTML='<button type="button" aria-label="Cerrar">×</button><img alt=""><p></p>';document.body.appendChild(lb);
+var im=lb.querySelector('img'),tx=lb.querySelector('p');function close(){lb.classList.remove('gk-open')}
+figs.forEach(function(f){f.classList.add('gk-zoom');f.setAttribute('tabindex','0');f.setAttribute('role','button');
+function open(){im.src=f.src;im.alt=f.alt;tx.textContent=f.alt;lb.classList.add('gk-open');lb.querySelector('button').focus()}
+f.addEventListener('click',open);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+lb.addEventListener('click',function(e){if(e.target!==im)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape')close()})})();
+</script>
 </body>
 </html>
